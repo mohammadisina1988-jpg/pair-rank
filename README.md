@@ -5,6 +5,8 @@
 [![GenVM checks](https://github.com/mohammadisina1988-jpg/pair-rank/actions/workflows/checks.yml/badge.svg)](https://github.com/mohammadisina1988-jpg/pair-rank/actions/workflows/checks.yml)
 [Contract](contracts/pair_rank.py) · [Direct tests](tests/direct) · [Submission](SUBMISSION.md)
 
+[StudioNet contract](https://explorer-studio.genlayer.com/address/0x632B72626e043f2A13a071739476A383E858bB3D) · [Proof journal](proofs/studionet.json)
+
 PairRank compares the same cohort in two years using World Bank renewable electricity shares. A single agreed comparison serves later queries for two-sided or directional tails at any supported rational cutoff. Consumers can audit every matched observation and count.
 
 ```mermaid
@@ -40,9 +42,14 @@ These fractions are conditional on equally likely sign assignments. Country sele
 
 Supported country codes are listed in `ECONOMIES` in the source. The API requires increasing years from 1990 through 2099 and complete observations for both years.
 
-## Demonstration
+## StudioNet demonstration
 
 Twelve countries are paired between 2000 and 2020. One has a lower renewable share and eleven have higher shares. The exact two-sided tail contains six of 4,096 sign patterns. It meets `3/2048` at equality and exceeds `2/2048`.
+
+| Finalized transaction | Agree votes |
+| --- | --- |
+| [Deploy](https://explorer-studio.genlayer.com/tx/0x28ed17ac8eedcfe2e7a90aff845dd677fb5c02f028a9cffc781ef5fceaf3a26e) | 4 of 5 |
+| [Record paired ranks](https://explorer-studio.genlayer.com/tx/0x0b2fdf8a9125d696ce05b04b2c2a4b17e68089bb7c30e4ed07efda049722b663) | 3 of 5 |
 
 ## Reproduce
 
@@ -54,3 +61,5 @@ python -m pytest tests/direct -q
 npm ci
 npm run preflight
 ```
+
+Run `npm run verify` to verify both finalized receipts, rerun the calculation using World Bank observations, and check the two cutoff queries against the deployed contract.
